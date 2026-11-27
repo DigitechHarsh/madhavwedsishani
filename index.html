@@ -2178,6 +2178,7 @@
       const heroArchFrame = document.querySelector(".arch-frame");
 
       if (bgMusic && musicToggleBtn) {
+        bgMusic.volume = 0.28;
         musicToggleBtn.addEventListener("click", async () => {
           if (bgMusic.paused) {
             try {
