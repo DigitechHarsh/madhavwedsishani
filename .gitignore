@@ -1,0 +1,8 @@
+# Ignore raw source media and unused intermediate exports
+pics/
+frames/
+*.mp3
+*.mp4
+*.png
+!assets/**
+assets/temple-foreground*
