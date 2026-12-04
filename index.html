@@ -879,6 +879,25 @@
 
     /* Blessing Diya in Footer */
     .footer-blessings-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+    .btn-blessings-petal {
+      background: linear-gradient(135deg, #C48A8D, #9E6367);
+      color: var(--white);
+      border-color: #9E6367;
+      box-shadow: 0 6px 18px rgba(158, 99, 103, 0.28);
+    }
+    .btn-blessings-petal:hover { background: linear-gradient(135deg, #B98083, #8C5357); }
+    .btn-blessings-diya {
+      background: linear-gradient(135deg, #DDA45D, #B68B53);
+      color: var(--white);
+      border-color: #B68B53;
+      box-shadow: 0 6px 18px rgba(182, 139, 83, 0.28);
+    }
+    .btn-blessings-diya:hover { background: linear-gradient(135deg, #D1954B, #9F7641); }
+    .btn-blessings-diya[aria-pressed="true"] {
+      background: var(--brown);
+      border-color: var(--temple-gold);
+      color: var(--ivory-soft);
+    }
     .diya-stage { margin: 16px auto 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .diya-svg { width: 62px; height: 58px; overflow: visible; }
     .diya-flame {
@@ -1619,8 +1638,8 @@
       <p class="closing-quote">“With love blessed us..”</p>
       <p class="closing-families">With warm regards — The Jariwala &amp; Parekh Families</p>
       <div class="footer-blessings-actions">
-        <button type="button" id="pushpa-btn" class="btn btn-outline btn-sm">Shower Blessings (Pushpa Vrishti)</button>
-        <button type="button" id="diya-btn" class="btn btn-outline btn-sm" aria-pressed="false">Light a Blessing Diya</button>
+        <button type="button" id="pushpa-btn" class="btn btn-sm btn-blessings-petal">Tap to Shower Blessings</button>
+        <button type="button" id="diya-btn" class="btn btn-sm btn-blessings-diya" aria-pressed="false">Tap to Light a Blessing Diya</button>
       </div>
       <div id="diya-stage" class="diya-stage">
         <svg class="diya-svg" viewBox="0 0 64 58" aria-hidden="true">
@@ -2740,7 +2759,7 @@
         diyaBtn.addEventListener("click", () => {
           const lit = diyaStage.classList.toggle("is-lit");
           diyaBtn.setAttribute("aria-pressed", String(lit));
-          diyaBtn.textContent = lit ? "Diya Lit — Shubh Mangalam" : "Light a Blessing Diya";
+          diyaBtn.textContent = lit ? "Diya Lit — Shubh Mangalam" : "Tap to Light a Blessing Diya";
           if (diyaStatus) diyaStatus.textContent = lit ? "May your blessings illuminate Madhav & Ishani's new journey." : "";
           if (lit) playTempleBellSound(1.08);
         });
