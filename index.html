@@ -745,8 +745,32 @@
       border-bottom: 1px solid rgba(221, 164, 93, 0.28);
     }
 
-    .itinerary-toolbar { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 20px; text-align: center; }
+    .itinerary-toolbar { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 22px; text-align: center; }
     .calendar-disclaimer { font-size: 0.84rem; color: var(--brown-soft); max-width: 600px; margin: 0; }
+    .day-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .day-tab-btn {
+      min-height: 44px; padding: 8px 16px; border-radius: var(--radius-pill);
+      border: 1px solid var(--temple-gold); background: rgba(252, 249, 243, 0.9);
+      color: var(--brown); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .day-tab-btn.is-active { background: var(--brown); color: var(--ivory-soft); border-color: var(--brown); }
+    .day-group[hidden] { display: none; }
+
+    /* Blessing Diya in Footer */
+    .footer-blessings-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+    .diya-stage { margin: 16px auto 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .diya-svg { width: 62px; height: 58px; overflow: visible; }
+    .diya-flame {
+      opacity: 0; transform-origin: 32px 28px; transform: scale(0.4);
+      transition: opacity 0.45s ease, transform 0.55s var(--ease-temple);
+    }
+    .diya-stage.is-lit .diya-flame { opacity: 1; transform: scale(1); animation: diyaFlicker 1.9s ease-in-out infinite alternate; }
+    @keyframes diyaFlicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.06, 0.96) rotate(2deg); }
+    }
+    .diya-status { font-size: 0.82rem; color: var(--gold-deep); font-weight: 600; min-height: 20px; }
 
     .day-group { margin-bottom: 26px; }
     .day-group:last-child { margin-bottom: 0; }
@@ -1377,6 +1401,12 @@
         </div>
 
         <div class="itinerary-toolbar">
+          <div class="day-tabs" role="tablist" aria-label="Filter ceremonies by day">
+            <button type="button" class="day-tab-btn is-active" data-day-filter="all" role="tab" aria-selected="true">All Days</button>
+            <button type="button" class="day-tab-btn" data-day-filter="2027-01-27" role="tab" aria-selected="false">27 Jan</button>
+            <button type="button" class="day-tab-btn" data-day-filter="2027-01-28" role="tab" aria-selected="false">28 Jan</button>
+            <button type="button" class="day-tab-btn" data-day-filter="2027-01-29" role="tab" aria-selected="false">29 Jan</button>
+          </div>
           <p class="calendar-disclaimer">Tap Google Calendar on any ceremony to open a draft event to save.</p>
         </div>
 
@@ -1441,8 +1471,22 @@
     <div class="container">
       <p class="closing-quote">“With love blessed us..”</p>
       <p class="closing-families">With warm regards — The Jariwala &amp; Parekh Families</p>
-      <div style="margin-top:16px;">
+      <div class="footer-blessings-actions">
         <button type="button" id="pushpa-btn" class="btn btn-outline btn-sm">Shower Blessings (Pushpa Vrishti)</button>
+        <button type="button" id="diya-btn" class="btn btn-outline btn-sm" aria-pressed="false">Light a Blessing Diya</button>
+      </div>
+      <div id="diya-stage" class="diya-stage">
+        <svg class="diya-svg" viewBox="0 0 64 58" aria-hidden="true">
+          <g class="diya-flame">
+            <circle cx="32" cy="18" r="14" fill="rgba(221, 164, 93, 0.25)"/>
+            <path d="M32 6 C37 14 39 20 32 28 C25 20 27 14 32 6 Z" fill="#DDA45D"/>
+            <path d="M32 13 C34.5 17 35 21 32 26 C29 21 29.5 17 32 13 Z" fill="#FFF3C4"/>
+          </g>
+          <path d="M12 32 Q32 42 52 32 Q48 48 32 48 Q16 48 12 32 Z" fill="#B68B53" stroke="#6C4B40" stroke-width="1.4"/>
+          <ellipse cx="32" cy="32" rx="20" ry="4" fill="#DDA45D" stroke="#6C4B40" stroke-width="1.2"/>
+          <rect x="24" y="48" width="16" height="4" rx="2" fill="#8A6433"/>
+        </svg>
+        <span id="diya-status" class="diya-status" role="status" aria-live="polite"></span>
       </div>
     </div>
   </footer>
@@ -1888,6 +1932,7 @@
         grouped.forEach((events, dayLabel) => {
           const groupDiv = document.createElement("div");
           groupDiv.className = "day-group";
+          groupDiv.dataset.day = events[0].dateISO;
           const heading = document.createElement("h3");
           heading.className = "day-heading";
           const titleSpan = document.createElement("span");
@@ -1920,13 +1965,6 @@
             h4.textContent = ev.name;
             titleWrap.appendChild(h4);
             top.appendChild(titleWrap);
-
-            if (ev.isMain) {
-              const tag = document.createElement("span");
-              tag.className = "event-main-tag";
-              tag.textContent = "Main Ceremony";
-              top.appendChild(tag);
-            }
 
             const timeP = document.createElement("p");
             timeP.className = "event-time";
@@ -2477,6 +2515,35 @@
         pushpaBtn.addEventListener("click", () => {
           triggerPetalShower(28);
           playTempleBellSound(1.04);
+        });
+      }
+
+      /* 12b. Day Switcher Tabs & Light a Blessing Diya */
+      document.querySelectorAll(".day-tab-btn").forEach((tabBtn) => {
+        tabBtn.addEventListener("click", () => {
+          const filter = tabBtn.dataset.dayFilter;
+          document.querySelectorAll(".day-tab-btn").forEach((b) => {
+            const active = b === tabBtn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll("#schedule-container .day-group").forEach((grp) => {
+            grp.hidden = filter !== "all" && grp.dataset.day !== filter;
+          });
+          if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+        });
+      });
+
+      const diyaBtn = document.getElementById("diya-btn");
+      const diyaStage = document.getElementById("diya-stage");
+      const diyaStatus = document.getElementById("diya-status");
+      if (diyaBtn && diyaStage) {
+        diyaBtn.addEventListener("click", () => {
+          const lit = diyaStage.classList.toggle("is-lit");
+          diyaBtn.setAttribute("aria-pressed", String(lit));
+          diyaBtn.textContent = lit ? "Diya Lit — Shubh Mangalam" : "Light a Blessing Diya";
+          if (diyaStatus) diyaStatus.textContent = lit ? "May your blessings illuminate Madhav & Ishani's new journey." : "";
+          if (lit) playTempleBellSound(1.08);
         });
       }
 
