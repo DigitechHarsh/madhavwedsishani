@@ -735,14 +735,126 @@
     .family-degree { font-size: 0.82rem; color: var(--gold-deep); font-weight: 600; letter-spacing: 0.04em; margin: -4px 0 12px; }
     .family-lineage { margin: 0; color: var(--brown-soft); font-size: 0.96rem; line-height: 1.7; }
 
-    .story-timeline { display: grid; gap: 18px; max-width: 760px; margin: 0 auto; }
-    .story-item {
-      background: var(--ivory-soft); border: 1px solid var(--champagne);
-      border-left: 4px solid var(--temple-gold); border-radius: var(--radius-md);
-      padding: 22px 24px; box-shadow: var(--shadow-card);
+    .story-scurve-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 4px;
     }
-    .story-item h3 { font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 6px; color: var(--brown); }
-    .story-item p { margin: 0; color: var(--brown-soft); font-size: 0.96rem; }
+
+    .story-scurve-inner {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .story-scurve-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .story-row {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .story-row { gap: 28px; }
+    }
+
+    .story-row:nth-of-type(even) .story-photo-card {
+      order: 2;
+    }
+
+    .story-row:nth-of-type(even) .story-text-col {
+      order: 1;
+      text-align: right;
+    }
+
+    .story-row:nth-of-type(odd) .story-text-col {
+      text-align: left;
+    }
+
+    .story-photo-card {
+      width: 100%;
+      max-width: 175px;
+      justify-self: center;
+      background: var(--ivory-soft);
+      border: 1.5px solid var(--champagne);
+      border-radius: 20px;
+      padding: 6px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s var(--ease-temple), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .story-photo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--temple-gold);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .story-photo-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .story-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.6s var(--ease-temple);
+    }
+
+    .story-photo-card:hover .story-photo-box img {
+      transform: scale(1.06);
+    }
+
+    .story-text-col {
+      padding: 4px 6px;
+    }
+
+    .story-step-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-deep);
+      background: var(--champagne-tint);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .story-text-col h3 { font-family: var(--font-serif); font-size: clamp(1rem, 3.6vw, 1.2rem); margin: 0 0 4px; color: var(--brown); }
+    .story-text-col p { margin: 0; color: var(--brown-soft); font-size: clamp(0.78rem, 2.8vw, 0.9rem); line-height: 1.48; }
+
+    @keyframes storyArrowFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -28; }
+    }
+
+    .story-dotted-arrow-flow {
+      animation: storyArrowFlow 2.4s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .story-dotted-arrow-flow { animation: none !important; }
+    }
 
     /* =========================================================
        SCHEDULE TIMELINE & CALENDARS
@@ -1373,7 +1485,34 @@
           <h2 class="section-title">Our Story</h2>
           <div class="temple-divider" aria-hidden="true">❖</div>
         </div>
-        <div id="story-list" class="story-timeline"></div>
+        <div class="story-scurve-wrap">
+          <div id="story-list" class="story-scurve-inner">
+            <svg id="story-scurve-svg" class="story-scurve-svg" viewBox="0 0 400 1000" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="scurve-arrow" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 1 2 L 10 6 L 1 10 z" fill="rgba(182, 139, 83, 0.72)"/>
+                </marker>
+              </defs>
+              <!-- Vertical Translucent Dotted S-Curve Arrow Path -->
+              <path
+                id="story-scurve-path"
+                class="story-dotted-arrow-flow"
+                d="M 105,120 C 105,245 295,245 295,375 C 295,500 105,500 105,625 C 105,750 295,750 295,880"
+                fill="none"
+                stroke="rgba(182, 139, 83, 0.55)"
+                stroke-width="3"
+                stroke-dasharray="7 7"
+                stroke-linecap="round"
+                marker-end="url(#scurve-arrow)"
+              />
+              <!-- Translucent Milestone Dots -->
+              <circle cx="105" cy="120" r="5" fill="rgba(185, 128, 131, 0.65)"/>
+              <circle cx="295" cy="375" r="5" fill="rgba(185, 128, 131, 0.65)"/>
+              <circle cx="105" cy="625" r="5" fill="rgba(185, 128, 131, 0.65)"/>
+              <circle cx="295" cy="880" r="5" fill="rgba(185, 128, 131, 0.65)"/>
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1566,16 +1705,36 @@
       },
       story: [
         {
+          step: "Chapter 01",
+          img: "assets/photos/couple-14.jpeg",
+          w: 960,
+          h: 1280,
           title: "Two Paths Crossed",
-          text: "What began as simple conversations soon grew into shared laughter, quiet understanding, and a bond built on warmth and respect."
+          text: "Simple conversations turned into endless laughter and effortless warmth."
         },
         {
-          title: "Families United — Kankotri Lekhan",
-          text: "With the blessings of the Jariwala and Parekh families, two homes came together in joy to begin this sacred journey."
+          step: "Chapter 02",
+          img: "assets/photos/couple-05.jpeg",
+          w: 960,
+          h: 1280,
+          title: "Memories Made",
+          text: "Every moment together grew into a quiet, unshakeable bond."
         },
         {
-          title: "Forever Begins — 28 January 2027",
-          text: "As we take the sacred vows of Hastmelap in Surat, we are honoured to celebrate the beginning of our forever with you."
+          step: "Chapter 03",
+          img: "assets/photos/couple-01.jpeg",
+          w: 960,
+          h: 1280,
+          title: "Families United",
+          text: "With the blessings of both families, two homes came together as one."
+        },
+        {
+          step: "Chapter 04",
+          img: "assets/photos/couple-08.jpeg",
+          w: 853,
+          h: 1280,
+          title: "Forever Begins",
+          text: "Join us on 27–29 January 2027 in Surat as we step into forever."
         }
       ],
       events: [
@@ -1819,18 +1978,39 @@
         }, 1000);
       }
 
-      /* 3. Render Our Story */
+      /* 3. Render Our Story (2-Column Alternating Photo Cards + Empty-Space Text) */
       const storyList = document.getElementById("story-list");
       if (storyList && Array.isArray(WEDDING_CONFIG.story)) {
         WEDDING_CONFIG.story.forEach((item) => {
-          const article = document.createElement("article");
-          article.className = "story-item";
+          const row = document.createElement("article");
+          row.className = "story-row";
+
+          const photoCard = document.createElement("div");
+          photoCard.className = "story-photo-card";
+          const photoBox = document.createElement("div");
+          photoBox.className = "story-photo-box";
+          const img = document.createElement("img");
+          img.src = item.img;
+          img.alt = item.title || "Couple story moment";
+          img.width = item.w || 960;
+          img.height = item.h || 1280;
+          img.loading = "lazy";
+          photoBox.appendChild(img);
+          photoCard.appendChild(photoBox);
+
+          const textCol = document.createElement("div");
+          textCol.className = "story-text-col";
+          const badge = document.createElement("span");
+          badge.className = "story-step-badge";
+          badge.textContent = item.step || "";
           const h3 = document.createElement("h3");
           h3.textContent = item.title || "";
           const p = document.createElement("p");
           p.textContent = item.text || "";
-          article.append(h3, p);
-          storyList.appendChild(article);
+          textCol.append(badge, h3, p);
+
+          row.append(photoCard, textCol);
+          storyList.appendChild(row);
         });
       }
 
@@ -2334,7 +2514,7 @@
         });
 
         // Cinematic card & container reveals
-        gsap.utils.toArray(".family-card, .story-item, .semicircle-stage, .event-card, .venue-card, .main-venue-banner, .rsvp-card").forEach((card, idx) => {
+        gsap.utils.toArray(".family-card, .story-row, .semicircle-stage, .event-card, .venue-card, .main-venue-banner, .rsvp-card").forEach((card, idx) => {
           gsap.from(card, {
             y: 40,
             scale: 0.96,
@@ -2350,6 +2530,17 @@
             }
           });
         });
+
+        // S-Curve Our Story vertical dotted path reveal
+        const sCurveSvg = document.getElementById("story-scurve-svg");
+        if (sCurveSvg) {
+          gsap.from(sCurveSvg, {
+            opacity: 0,
+            duration: 1.1,
+            ease: "power2.out",
+            scrollTrigger: { trigger: "#story", start: "top 80%", once: true }
+          });
+        }
 
         // Gold Timeline Progress Line fill on scroll
         gsap.utils.toArray(".timeline-list").forEach((listEl) => {
