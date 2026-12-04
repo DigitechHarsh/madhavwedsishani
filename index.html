@@ -873,7 +873,7 @@
        VENUES SUMMARY
        ========================================================= */
     .venues-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
-    @media (min-width: 720px) { .venues-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 720px) { .venues-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .venue-card {
       background: var(--ivory-soft); border: 1px solid var(--champagne);
@@ -1644,6 +1644,19 @@
           address: "Terapanth Bhavan, New Citylight Road, Surat",
           mapUrl: "https://www.google.com/maps?sca_esv=ea240b0152613e70&cs=1&kgmid=/g/11j931q23x&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&kgs=25ca3be82f46f61d&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KcfhOvR8TeA7Mcfukpk4nMTC&daddr=11,+City+Light+Rd,+City+Light+Town,+Athwa,+Surat,+Gujarat+395007",
           isMain: false
+        },
+        {
+          id: "reception",
+          name: "Reception",
+          dayLabel: "Friday, 29 January 2027",
+          dateISO: "2027-01-29",
+          startTime24: "19:00",
+          startTimeDisplay: "Time TBC (Evening)",
+          proposedDurationMinutes: 180,
+          venueName: "Someshwar Party Plot",
+          address: "Someshwar Party Plot, Pal-Adajan, Surat, 395009",
+          mapUrl: "https://www.google.com/maps?um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KZ0EhyzqTeA7MfEEoA_ES8yD&daddr=5QMG%2B8F9,+Adajan+Gam,+Surat,+Gujarat+394510",
+          isMain: false
         }
       ],
       venues: [
@@ -1664,6 +1677,12 @@
           address: "New Citylight Road, Surat",
           functions: "Varghodo Arrival, Hastmelap & Bhojan Samarambh",
           mapUrl: "https://www.google.com/maps?sca_esv=ea240b0152613e70&cs=1&kgmid=/g/11j931q23x&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&kgs=25ca3be82f46f61d&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KcfhOvR8TeA7Mcfukpk4nMTC&daddr=11,+City+Light+Rd,+City+Light+Town,+Athwa,+Surat,+Gujarat+395007"
+        },
+        {
+          name: "Someshwar Party Plot",
+          address: "Pal-Adajan, Surat, 395009",
+          functions: "Reception",
+          mapUrl: "https://www.google.com/maps?um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KZ0EhyzqTeA7MfEEoA_ES8yD&daddr=5QMG%2B8F9,+Adajan+Gam,+Surat,+Gujarat+394510"
         }
       ],
       photos: [
@@ -1864,7 +1883,9 @@
           // Varghodo (Traditional Indian Baraat procession: Dhol, Shehnai, Dulha on Ghodi, Chhatra)
           "varghodo": '<svg class="ritual-icon ritual-icon--wide" viewBox="0 0 68 26" aria-hidden="true"><circle cx="6" cy="9" r="1.6"/><path d="M4.5 11.5h3l1 7H3.5Z"/><path d="M5 18.5l-.5 4M7.5 18.5l.5 4"/><ellipse cx="3" cy="14" rx="1.6" ry="2.2"/><circle cx="14" cy="9" r="1.6"/><path d="M12.5 11.5h3l1 7h-5Z"/><path d="M13 18.5l-.5 4M15.5 18.5l.5 4"/><path d="M12 12.5l-2.5-3-1-1"/><circle cx="22" cy="8.5" r="1.6"/><path d="M20.5 11h3l1 7.5h-5Z"/><path d="M21 18.5l-.5 4M23.5 18.5l.5 4"/><line x1="20" y1="14" x2="20" y2="5"/><path d="M18.5 5c1-2 2-2 3 0"/><path d="M31 15c1-2 3-3 6-3h8l3-4 2.5-.5 1 1.5-2 3 1.5 3.5"/><path d="M31 15l-2 4.5M34.5 15.5l-1 4.5M37.5 16v5.5M45 16v5.5"/><path d="M49.5 14.5c2 1 3 3 2.5 5.5"/><circle cx="40.5" cy="5.5" r="1.6"/><path d="M39 7.8c1-1 2.2-1 3 0l.8 4.2h-4.6Z"/><circle cx="60" cy="9" r="1.6"/><path d="M58.5 11.5h3l1 7h-5Z"/><path d="M59 18.5l-.5 4M61.5 18.5l.5 4"/><line x1="57" y1="14" x2="53.5" y2="4.5"/><path d="M49 5a5 5 0 0 1 9 0Z"/></svg>',
           // Hastmelap (two hands joined in togetherness)
-          "hastmelap": '<svg class="ritual-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l4.5-4.5a2.5 2.5 0 0 1 3.5 0l1 1"/><path d="M21 13l-4.5-4.5a2.5 2.5 0 0 0-3.5 0l-2.5 2.5a1.5 1.5 0 0 0 2.1 2.1l1.9-1.9"/><path d="M6.5 15.5l2.5 2.5a2 2 0 0 0 2.8 0l4.7-4.7"/><path d="M12 4.5c-.6-1-2-1-2.5 0s.5 2 2.5 3c2-1 3-2 2.5-3s-1.9-1-2.5 0z"/></svg>'
+          "hastmelap": '<svg class="ritual-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l4.5-4.5a2.5 2.5 0 0 1 3.5 0l1 1"/><path d="M21 13l-4.5-4.5a2.5 2.5 0 0 0-3.5 0l-2.5 2.5a1.5 1.5 0 0 0 2.1 2.1l1.9-1.9"/><path d="M6.5 15.5l2.5 2.5a2 2 0 0 0 2.8 0l4.7-4.7"/><path d="M12 4.5c-.6-1-2-1-2.5 0s.5 2 2.5 3c2-1 3-2 2.5-3s-1.9-1-2.5 0z"/></svg>',
+          // Reception (celebratory arch & sparkle)
+          "reception": '<svg class="ritual-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.4 3.2L17 7.5l-3.6 1.3L12 12l-1.4-3.2L7 7.5l3.6-1.3Z"/><path d="M5 20v-4a7 7 0 0 1 14 0v4"/><line x1="3" y1="20" x2="21" y2="20"/></svg>'
         };
         return icons[id] || icons["hastmelap"];
       }
@@ -2506,7 +2527,8 @@
           "sangeet-sandhya": { en: "Sangeet Sandhya", gu: "સંગીત સંધ્યા" },
           "varghodo": { en: "Varghodo", gu: "વરઘોડો" },
           "hastmelap": { en: "Hastmelap", gu: "હસ્તમેળાપ" },
-          "bhojan-day2": { en: "Bhojan Samarambh", gu: "ભોજન સમારંભ" }
+          "bhojan-day2": { en: "Bhojan Samarambh", gu: "ભોજન સમારંભ" },
+          "reception": { en: "Reception", gu: "રિસેપ્શન" }
         }
       };
 
