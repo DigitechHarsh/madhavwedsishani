@@ -1,6 +1,7 @@
 # Ignore raw source media and unused intermediate exports
 pics/
 frames/
+reception-site/
 *.mp3
 *.mp4
 *.png
