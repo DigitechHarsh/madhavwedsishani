@@ -2017,10 +2017,7 @@
           heading.className = "day-heading";
           const titleSpan = document.createElement("span");
           titleSpan.textContent = dayLabel;
-          const badge = document.createElement("span");
-          badge.className = "day-badge";
-          badge.textContent = `Day ${dayIndex}`;
-          heading.append(titleSpan, badge);
+          heading.append(titleSpan);
           groupDiv.appendChild(heading);
 
           const list = document.createElement("div");
