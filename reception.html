@@ -2177,7 +2177,7 @@
           let isPaused = false;
           let lastTime = performance.now();
           const total = slideEls.length;
-          const cardsPerSec = 0.55; // smooth clockwise progression
+          const cardsPerSec = 0.28; // smooth clockwise progression
 
           function layoutSemiCircle(now) {
             const dt = Math.min((now - lastTime) / 1000, 0.05);
@@ -2189,7 +2189,7 @@
             const w = semicircleStage.clientWidth;
             const cardW = slideEls[0].offsetWidth || 150;
             const isDesktop = w >= 720;
-            const spacingAngle = isDesktop ? 0.36 : 0.48;
+            const spacingAngle = isDesktop ? 0.30 : 0.41;
             const radius = isDesktop ? Math.max(w * 0.62, 560) : Math.max(w * 0.85, 320);
             const cx = w / 2;
             const topY = isDesktop ? 36 : 24;
