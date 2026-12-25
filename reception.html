@@ -1061,7 +1061,7 @@
     .semicircle-stage {
       position: relative;
       width: 100%;
-      height: 360px;
+      height: 310px;
       overflow: hidden;
       border-radius: var(--radius-lg);
       background: radial-gradient(circle at 50% 100%, rgba(216, 195, 165, 0.26) 0%, rgba(248, 243, 233, 0) 70%);
@@ -1070,7 +1070,7 @@
 
     @media (min-width: 720px) {
       .semicircle-stage {
-        height: 430px;
+        height: 375px;
       }
     }
 
@@ -1472,7 +1472,7 @@
           <article class="family-card">
             <p class="family-role">The Groom</p>
             <h3 class="family-person">Advocate Madhav Jariwala</h3>
-            <p class="family-degree">(B.B.A., L.L.B., L.L.M.)</p>
+            <p class="family-degree">(B.B.A., LL.B., LL.M.)</p>
             <p class="family-lineage">
               Son of<br>
               <strong>Shri Shrikant Hasmukhlal Jariwala</strong><br>
@@ -1483,7 +1483,7 @@
           <article class="family-card">
             <p class="family-role">The Bride</p>
             <h3 class="family-person">Advocate Ishani Parekh</h3>
-            <p class="family-degree">(B.Com., L.L.B., L.L.M.)</p>
+            <p class="family-degree">(B.Com., LL.B., LL.M.)</p>
             <p class="family-lineage">
               Daughter of<br>
               <strong>Shri Rakeshbhai Shashikantbhai Parekh</strong><br>
@@ -2173,37 +2173,47 @@
         });
 
         if (!prefersReduced && semicircleStage && slideEls.length > 0) {
-          let baseAngle = 0;
+          let scrollIndex = 0;
           let isPaused = false;
           let lastTime = performance.now();
           const total = slideEls.length;
-          const stepAngle = (Math.PI * 2) / total;
-          const angularSpeed = 0.22; // linear clockwise radians/sec
+          const cardsPerSec = 0.55; // smooth clockwise progression
 
           function layoutSemiCircle(now) {
             const dt = Math.min((now - lastTime) / 1000, 0.05);
             lastTime = now;
             if (!isPaused) {
-              baseAngle = (baseAngle + angularSpeed * dt) % (Math.PI * 2);
+              scrollIndex = (scrollIndex + cardsPerSec * dt) % total;
             }
 
             const w = semicircleStage.clientWidth;
-            const h = semicircleStage.clientHeight;
             const cardW = slideEls[0].offsetWidth || 150;
-            const radius = Math.max(w * 0.44, 290);
+            const isDesktop = w >= 720;
+            const spacingAngle = isDesktop ? 0.36 : 0.48;
+            const radius = isDesktop ? Math.max(w * 0.62, 560) : Math.max(w * 0.85, 320);
             const cx = w / 2;
-            const cy = h + radius * 0.56;
+            const topY = isDesktop ? 36 : 24;
+            const cy = topY + radius;
 
             for (let i = 0; i < total; i++) {
-              const a = baseAngle + i * stepAngle;
+              let d = (i - scrollIndex) % total;
+              if (d > total / 2) d -= total;
+              if (d < -total / 2) d += total;
+
+              if (Math.abs(d) > 2.4) {
+                slideEls[i].style.opacity = "0";
+                slideEls[i].style.pointerEvents = "none";
+                continue;
+              }
+
+              const a = -Math.PI / 2 + d * spacingAngle;
               const x = cx + radius * Math.cos(a) - cardW / 2;
-              const y = cy + radius * Math.sin(a) - cardW * 0.55;
-              // Top of the circle is -PI/2 (sin = -1)
-              const topFactor = Math.max(0, -Math.sin(a));
-              const scale = 0.78 + 0.26 * topFactor;
-              const opacity = Math.max(0, Math.min(1, (topFactor - 0.12) * 1.45));
-              const z = Math.round(topFactor * 20);
-              const tilt = Math.cos(a) * 10;
+              const y = cy + radius * Math.sin(a);
+              const centerFactor = Math.max(0, 1 - Math.abs(d) / 2.2);
+              const scale = 0.86 + 0.16 * centerFactor;
+              const opacity = Math.max(0, Math.min(1, (2.25 - Math.abs(d)) * 1.4));
+              const z = Math.round(centerFactor * 20);
+              const tilt = d * 6.5;
 
               slideEls[i].style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
               slideEls[i].style.opacity = opacity.toFixed(3);
