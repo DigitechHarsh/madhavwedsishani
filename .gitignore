@@ -1,5 +1,6 @@
 # Ignore raw source media and unused intermediate exports
 pics/
+New Pics/
 frames/
 reception-site/
 sangeet-reception-site/
