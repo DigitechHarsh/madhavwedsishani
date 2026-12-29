@@ -866,7 +866,6 @@
     }
 
     .itinerary-toolbar { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 22px; text-align: center; }
-    .calendar-disclaimer { font-size: 0.84rem; color: var(--brown-soft); max-width: 600px; margin: 0; }
     .day-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .day-tab-btn {
       min-height: 44px; padding: 8px 16px; border-radius: var(--radius-pill);
@@ -2033,17 +2032,7 @@
             venueStrong.textContent = ev.venueName;
             venueP.append(venueStrong, document.createTextNode(ev.address));
 
-            const actions = document.createElement("div");
-            actions.className = "event-actions";
-
-            const gcalA = document.createElement("a");
-            gcalA.className = "btn btn-outline btn-sm";
-            gcalA.href = buildGoogleCalendarUrl(ev);
-            gcalA.target = "_blank"; gcalA.rel = "noopener noreferrer";
-            gcalA.textContent = "Google Calendar";
-
-            actions.append(gcalA);
-            card.append(top, timeP, venueP, actions);
+            card.append(top, timeP, venueP);
             list.appendChild(card);
           });
 
