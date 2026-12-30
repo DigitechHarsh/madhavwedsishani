@@ -613,42 +613,6 @@
     .hero-meta { font-family: var(--font-serif); font-size: 1.16rem; color: var(--brown); margin: 0 0 6px; }
     .hero-city { font-size: 0.95rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose); font-weight: 700; margin: 0 0 26px; }
 
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(60px, 1fr));
-      gap: 10px;
-      max-width: 420px;
-      margin: 0 auto 28px;
-    }
-
-    @media (min-width: 860px) {
-      .countdown-grid { margin: 0 0 28px; }
-    }
-
-    .countdown-box {
-      background: rgba(252, 249, 243, 0.92);
-      border: 1px solid var(--temple-gold);
-      border-radius: var(--radius-md);
-      padding: 12px 6px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-    }
-
-    .countdown-val { display: block; font-family: var(--font-serif); font-size: clamp(1.35rem, 4.5vw, 1.9rem); font-weight: 600; color: var(--brown); line-height: 1.1; }
-    .countdown-lbl { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-deep); margin-top: 4px; }
-
-    .countdown-celebration {
-      display: none;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: var(--rose-tint);
-      border: 1px solid var(--rose);
-      color: var(--brown);
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-    }
-
     .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     @media (min-width: 860px) { .hero-cta-row { justify-content: flex-start; } }
 
@@ -1428,15 +1392,6 @@
           <p id="hero-meta" class="hero-meta">Friday, 29 January 2027 · 8:00 PM IST</p>
           <p id="hero-city" class="hero-city">Surat, Gujarat</p>
 
-          <div id="countdown" class="countdown-grid" aria-live="off" aria-label="Countdown to Reception ceremony">
-            <div class="countdown-box"><span id="cd-days" class="countdown-val">--</span><span class="countdown-lbl">Days</span></div>
-            <div class="countdown-box"><span id="cd-hours" class="countdown-val">--</span><span class="countdown-lbl">Hours</span></div>
-            <div class="countdown-box"><span id="cd-mins" class="countdown-val">--</span><span class="countdown-lbl">Mins</span></div>
-            <div class="countdown-box"><span id="cd-secs" class="countdown-val">--</span><span class="countdown-lbl">Secs</span></div>
-          </div>
-          <div id="countdown-celebration" class="countdown-celebration" role="status">
-            The sacred celebration has begun! Wishing Madhav &amp; Ishani a lifetime of love and blessings.
-          </div>
         </div>
 
         <div class="hero-portrait-wrap">
@@ -1810,43 +1765,6 @@
         document.body.classList.add("intro-locked");
         if (mainEl) mainEl.setAttribute("inert", "");
         if (openBtn) openBtn.addEventListener("click", dismissEnvelope);
-      }
-
-      /* 2. Live Countdown */
-      const targetMs = new Date(WEDDING_CONFIG.couple.mainCeremonyISO).getTime();
-      const cdDays = document.getElementById("cd-days");
-      const cdHours = document.getElementById("cd-hours");
-      const cdMins = document.getElementById("cd-mins");
-      const cdSecs = document.getElementById("cd-secs");
-      const cdGrid = document.getElementById("countdown");
-      const cdDone = document.getElementById("countdown-celebration");
-
-      function updateCountdown() {
-        const diff = targetMs - Date.now();
-        if (diff <= 0) {
-          if (cdDays) cdDays.textContent = "00";
-          if (cdHours) cdHours.textContent = "00";
-          if (cdMins) cdMins.textContent = "00";
-          if (cdSecs) cdSecs.textContent = "00";
-          if (cdGrid) cdGrid.style.display = "none";
-          if (cdDone) cdDone.style.display = "block";
-          return false;
-        }
-        const days = Math.floor(diff / 86400000);
-        const hours = Math.floor((diff % 86400000) / 3600000);
-        const mins = Math.floor((diff % 3600000) / 60000);
-        const secs = Math.floor((diff % 60000) / 1000);
-        if (cdDays) cdDays.textContent = String(days).padStart(2, "0");
-        if (cdHours) cdHours.textContent = String(hours).padStart(2, "0");
-        if (cdMins) cdMins.textContent = String(mins).padStart(2, "0");
-        if (cdSecs) cdSecs.textContent = String(secs).padStart(2, "0");
-        return true;
-      }
-
-      if (updateCountdown()) {
-        const timerId = window.setInterval(() => {
-          if (!updateCountdown()) window.clearInterval(timerId);
-        }, 1000);
       }
 
       /* 3. Render Our Story (2-Column Alternating Photo Cards + Empty-Space Text) */
